@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historia de la Educación | Muestra Pedagógica</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root { --bg-dark: #141026; --card-bg: #1f193b; --accent-yellow: #ffd166; --accent-pink: #ef476f; --accent-cyan: #06d6a0; --text-light: #f8f9fa; --text-muted: #c4bfe0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Nunito', sans-serif; background: linear-gradient(180deg, #141026 0%, #241945 50%, #141026 100%); color: var(--text-light); overflow-x: hidden; padding-bottom: 30px; }
+    header { text-align: center; padding: 45px 20px 30px; background: radial-gradient(circle at top, #3b2875 0%, transparent 70%); }
+    h1 { font-family: 'Fredoka', sans-serif; font-size: 2.4rem; line-height: 1.1; color: var(--accent-yellow); margin-bottom: 6px; text-shadow: 0 4px 15px rgba(255, 209, 102, 0.3); }
+    .subtitle-pedagogica { display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 1.05rem; font-weight: 600; color: #fff; background: var(--accent-pink); padding: 4px 16px; border-radius: 20px; letter-spacing: 0.8px; margin-bottom: 14px; }
+    header p { color: var(--text-muted); font-size: 0.98rem; max-width: 500px; margin: 0 auto; }
+    .timeline { max-width: 650px; margin: 20px auto; padding: 0 18px; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 32px; top: 0; bottom: 0; width: 4px; background: linear-gradient(to bottom, var(--accent-yellow), var(--accent-cyan), var(--accent-pink)); border-radius: 4px; }
+    .era-card { background: var(--card-bg); border-radius: 24px; padding: 22px; margin-bottom: 35px; margin-left: 32px; position: relative; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); border: 2px solid rgba(255, 255, 255, 0.08); }
+    .era-dot { position: absolute; left: -35px; top: 24px; width: 24px; height: 24px; background: var(--accent-yellow); border: 4px solid var(--bg-dark); border-radius: 50%; box-shadow: 0 0 12px var(--accent-yellow); }
+    .era-tag { font-size: 0.78rem; font-weight: 800; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 1px; }
+    .era-card h2 { font-family: 'Fredoka', sans-serif; font-size: 1.55rem; margin: 4px 0 10px; color: #fff; }
+    .era-card p { font-size: 0.96rem; line-height: 1.55; color: var(--text-muted); margin-bottom: 16px; }
+    .animation-stage { width: 100%; height: 175px; border-radius: 18px; margin-bottom: 16px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,0.12); }
+    .stage-prehistoria { background: linear-gradient(180deg, #ff9e5e 0%, #c85a32 75%, #5c3a21 75%); }
+    .stage-antiguedad { background: linear-gradient(180deg, #56ccf2 0%, #2f80ed 75%, #e2c290 75%); }
+    .stage-media { background: linear-gradient(180deg, #3a2d5c 0%, #5c478a 75%, #2d3436 75%); }
+    .stage-moderna { background: linear-gradient(180deg, #f6d365 0%, #fda085 75%, #8d6e63 75%); }
+    .stage-contemporanea { background: linear-gradient(180deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
+    .float-slow { animation: floatSlow 3s ease-in-out infinite; }
+    .walk-mammoth { animation: walkMammoth 5s linear infinite; }
+    .talk-bounce { animation: talkBounce 1.4s ease-in-out infinite; }
+    .spin-gear { transform-origin: center; animation: spinGear 8s linear infinite; }
+    .pulse-glow { animation: pulseGlow 2s infinite; }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes walkMammoth { 0% { transform: translateX(-110px); } 50% { transform: translateX(90px) translateY(-4px); } 100% { transform: translateX(-110px); } }
+    @keyframes talkBounce { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.06) translateY(-3px); } }
+    @keyframes spinGear { 100% { transform: rotate(360deg); } }
+    @keyframes pulseGlow { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px #06d6a0); } 50% { transform: scale(1.08); filter: drop-shadow(0 0 12px #06d6a0); } }
+    .stage-caption { position: absolute; bottom: 8px; right: 12px; background: rgba(0, 0, 0, 0.55); padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; color: #fff; }
+    .fun-fact-btn { width: 100%; background: linear-gradient(90deg, #ff9f1c, #ffbf69); color: #141026; border: none; padding: 12px 16px; border-radius: 14px; font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+    .fun-fact-box { display: none; background: rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 14px; margin-top: 10px; border-left: 4px solid var(--accent-yellow); }
+    .fun-fact-box.open { display: block; }
+    .fun-fact-box p { font-size: 0.9rem; color: #fff; margin-bottom: 10px; }
+    audio { width: 100%; height: 38px; border-radius: 8px; }
+    .quiz-section { max-width: 650px; margin: 40px auto 0; padding: 0 18px; }
+    .quiz-card { background: linear-gradient(145deg, #271f4d, #191333); border: 2px solid var(--accent-cyan); border-radius: 26px; padding: 26px 22px; }
+    .quiz-card h2 { font-family: 'Fredoka', sans-serif; font-size: 1.7rem; color: var(--accent-cyan); margin-bottom: 8px; }
+    .quiz-card > p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .question-item { background: rgba(0, 0, 0, 0.28); padding: 16px; border-radius: 16px; margin-bottom: 18px; }
+    .question-item h3 { font-size: 1.02rem; margin-bottom: 12px; color: #fff; }
+    .option-btn { display: block; width: 100%; text-align: left; background: rgba(255, 255, 255, 0.08); color: #fff; border: 2px solid transparent; padding: 11px 14px; border-radius: 12px; margin-bottom: 8px; font-family: 'Nunito', sans-serif; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+    .option-btn.correct { background: rgba(6, 214, 160, 0.22); border-color: var(--accent-cyan); color: #80ffdb; }
+    .option-btn.wrong { background: rgba(239, 71, 111, 0.22); border-color: var(--accent-pink); color: #ffccd5; }
+    .feedback-msg { font-size: 0.88rem; font-weight: 700; margin-top: 8px; display: none; }
+    .score-banner { background: rgba(255, 209, 102, 0.14); border: 2px solid var(--accent-yellow); border-radius: 16px; padding: 16px; text-align: center; margin-top: 20px; display: none; }
+    .score-banner h4 { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; color: var(--accent-yellow); margin-bottom: 4px; }
+    footer { text-align: center; margin-top: 50px; padding: 20px 15px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-muted); font-size: 0.85rem; }
+    footer a { color: var(--accent-yellow); text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Historia de la Educación</h1>
+    <span class="subtitle-pedagogica">Muestra Pedagógica</span>
+    <p>Desliza hacia abajo, explora cada época animada, escucha los datos curiosos y resuelve el reto de la película.</p>
+  </header>
+  <main class="timeline">
+<article class="era-card">
+      <div class="era-dot"></div>
+      <span class="era-tag">Etapa 1 • Primeros antepasados</span>
+      <h2>1. La Prehistoria: Aprender para sobrevivir</h2>
+      <p>No existían escuelas ni libros. La educación era espontánea y práctica: los niños aprendían imitando a los adultos cómo cazar, recolectar frutos, hacer fuego y fabricar herramientas de piedra.</p>
+      <div class="animation-stage stage-prehistoria">
+        <svg class="walk-mammoth" width="140" height="110" viewBox="0 0 140 110">
+          <ellipse cx="75" cy="55" rx="38" ry="28" fill="#5c3a21"/>
+          <circle cx="42" cy="48" r="22" fill="#6e472b"/>
+          <path d="M25 52 Q12 65 20 82 Q26 88 30 78 Q24 66 32 56" fill="#6e472b"/>
+          <path d="M28 58 Q10 62 14 44" fill="none" stroke="#fff3e0" stroke-width="5" stroke-linecap="round"/>
+          <rect x="52" y="75" width="11" height="22" rx="5" fill="#4a2e19"/>
+          <rect x="85" y="75" width="11" height="22" rx="5" fill="#4a2e19"/>
+          <circle cx="36" cy="43" r="3" fill="#fff"/>
+          <circle cx="35" cy="43" r="1.5" fill="#000"/>
+        </svg>
+        <span class="stage-caption">🔥 Enseñanza por imitación y caza</span>
+      </div>
+      <button class="fun-fact-btn" onclick="toggleFact('fact1')"><span>💡 Dato interesante (Escuchar audio)</span><span>▼</span></button>
+      <div id="fact1" class="fun-fact-box">
+        <p>Las pinturas rupestres en las cuevas funcionaron como los primeros "pizarrones" de la humanidad para enseñar técnicas de caza.</p>
+        <audio controls src="audio_1_prehistoria.ogg"></audio>
+      </div>
+    </article>
+    <article class="era-card">
+      <div class="era-dot"></div>
+      <span class="era-tag">Etapa 2 • Primeras civilizaciones</span>
+      <h2>2. Edad Antigua: Nace la escritura y la filosofía</h2>
+      <p>Con la invención de la escritura en Mesopotamia y Egipto surgen los escribas. En Grecia, pensadores como Sócrates, Platón y Aristóteles transforman la educación en el arte de cuestionar, dialogar y buscar la verdad.</p>
+      <div class="animation-stage stage-antiguedad">
+        <svg class="talk-bounce" width="150" height="130" viewBox="0 0 150 130">
+          <rect x="15" y="25" width="18" height="85" fill="#f1f2f6"/>
+          <rect x="10" y="20" width="28" height="7" fill="#dfe4ea"/>
+          <circle cx="85" cy="42" r="16" fill="#ffcca3"/>
+          <path d="M68 45 Q85 72 102 45" fill="#dfe4ea"/>
+          <path d="M67 35 Q85 18 103 35" fill="#dfe4ea"/>
+          <path d="M60 115 L68 62 L102 62 L110 115 Z" fill="#ffffff"/>
+          <path d="M68 62 L102 95" stroke="#ffd166" stroke-width="6"/>
+          <circle cx="79" cy="40" r="2.2" fill="#2f3542"/>
+          <circle cx="91" cy="40" r="2.2" fill="#2f3542"/>
+          <circle cx="122" cy="25" r="14" fill="#ffffff"/>
+          <text x="118" y="30" font-size="14" font-weight="bold" fill="#141026">?</text>
+        </svg>
+        <span class="stage-caption">🏛️ La Academia y el diálogo filosófico</span>
+      </div>
+      <button class="fun-fact-btn" onclick="toggleFact('fact2')"><span>💡 Dato interesante (Escuchar audio)</span><span>▼</span></button>
+      <div id="fact2" class="fun-fact-box">
+        <p>La palabra "escuela" viene del griego <em>skholé</em>, que originalmente significaba "tiempo libre" dedicado al estudio y la reflexión.</p>
+        <audio controls src="audio_2_antiguedad.ogg"></audio>
+      </div>
+    </article>
+
+    <article class="era-card">
+      <div class="era-dot"></div>
+      <span class="era-tag">Etapa 3 • Siglos V al XV</span>
+      <h2>3. Edad Media: Monasterios y primeras universidades</h2>
+      <p>El conocimiento se resguardó en monasterios donde los monjes copiaban libros a mano. A partir del siglo XI nacen las primeras universidades en Europa (como Bolonia y Oxford), enfocadas en teología, leyes y medicina.</p>
+      <div class="animation-stage stage-media">
+        <svg class="float-slow" width="150" height="125" viewBox="0 0 150 125">
+          <rect x="40" y="25" width="70" height="75" rx="6" fill="#f5e6ca"/>
+          <rect x="35" y="20" width="80" height="10" rx="5" fill="#d4a373"/>
+          <rect x="35" y="95" width="80" height="10" rx="5" fill="#d4a373"/>
+          <line x1="50" y1="45" x2="98" y2="45" stroke="#6c584c" stroke-width="3"/>
+          <line x1="50" y1="58" x2="92" y2="58" stroke="#6c584c" stroke-width="3"/>
+          <line x1="50" y1="71" x2="96" y2="71" stroke="#6c584c" stroke-width="3"/>
+          <path d="M95 75 Q125 45 130 20 Q110 30 95 75" fill="#ffd166"/>
+        </svg>
+        <span class="stage-caption">📜 Manuscritos y nacimiento de la Universidad</span>
+      </div>
+      <button class="fun-fact-btn" onclick="toggleFact('fact3')"><span>💡 Dato interesante (Escuchar audio)</span><span>▼</span></button>
+      <div id="fact3" class="fun-fact-box">
+        <p>En esta época los exámenes finales eran 100% orales frente a un jurado de maestros; los libros eran tan costosos que se encadenaban a las mesas.</p>
+        <audio controls src="audio_3_media.ogg"></audio>
+      </div>
+    </article>
+
+    <article class="era-card">
+      <div class="era-dot"></div>
+      <span class="era-tag">Etapa 4 • Siglos XV al XVIII</span>
+      <h2>4. Edad Moderna: La imprenta y el aula organizada</h2>
+      <p>La imprenta de Gutenberg democratizó los libros. Pensadores como Juan Amós Comenio propusieron "enseñar todo a todos", creando las bases de la escuela moderna dividida por edades y grados.</p>
+      <div class="animation-stage stage-moderna">
+        <svg class="talk-bounce" width="150" height="125" viewBox="0 0 150 125">
+          <path d="M25 40 Q50 32 75 42 L75 95 Q50 85 25 95 Z" fill="#ffffff"/>
+          <path d="M125 40 Q100 32 75 42 L75 95 Q100 85 125 95 Z" fill="#f1f2f6"/>
+          <line x1="75" y1="42" x2="75" y2="95" stroke="#118ab2" stroke-width="3"/>
+          <circle class="spin-gear" cx="75" cy="24" r="11" fill="none" stroke="#ef476f" stroke-width="4" stroke-dasharray="4 3"/>
+        </svg>
+        <span class="stage-caption">📖 La imprenta masifica el aprendizaje</span>
+      </div>
+      <button class="fun-fact-btn" onclick="toggleFact('fact4')"><span>💡 Dato interesante (Escuchar audio)</span><span>▼</span></button>
+      <div id="fact4" class="fun-fact-box">
+        <p>Juan Amós Comenio publicó en 1658 el <em>Orbis Pictus</em>, considerado el primer libro de texto ilustrado con dibujos para niños.</p>
+        <audio controls src="audio_4_moderna.ogg"></audio>
+      </div>
+    </article>
+
+    <article class="era-card">
+      <div class="era-dot"></div>
+      <span class="era-tag">Etapa 5 • Siglo XIX a la actualidad</span>
+      <h2>5. Edad Contemporánea: Escuelas públicas e Era Digital</h2>
+      <p>La educación se convierte en un derecho universal y gratuito. Hoy pasamos del pizarrón de gis a las aulas virtuales, el aprendizaje colaborativo y la Inteligencia Artificial como herramienta educativa.</p>
+      <div class="animation-stage stage-contemporanea">
+        <svg class="pulse-glow" width="150" height="125" viewBox="0 0 150 125">
+          <rect x="35" y="25" width="80" height="52" rx="6" fill="#1f193b" stroke="#06d6a0" stroke-width="3"/>
+          <rect x="25" y="77" width="100" height="8" rx="4" fill="#06d6a0"/>
+          <polygon points="75,36 52,46 75,56 98,46" fill="#ffd166"/>
+          <rect x="65" y="54" width="20" height="8" fill="#ffd166"/>
+        </svg>
+        <span class="stage-caption">💻 Educación digital, inclusión e IA</span>
+      </div>
+      <button class="fun-fact-btn" onclick="toggleFact('fact5')"><span>💡 Dato interesante (Escuchar audio)</span><span>▼</span></button>
+      <div id="fact5" class="fun-fact-box">
+        <p>Hoy en día, gracias a internet y códigos QR como el que acabas de escanear, un aula puede conectarse con recursos de todo el mundo en segundos.</p>
+        <audio controls src="audio_5_contemporanea.ogg"></audio>
+      </div>
+    </article>
+  </main>
+
+  <section class="quiz-section">
+    <div class="quiz-card">
+      <h2>🎬 Actividad: El Museo de la Educación</h2>
+      <p>Después de ver el cortometraje de Laura y las estatuas del museo, pon a prueba lo que aprendiste:</p>
+
+      <div class="question-item">
+        <h3>1. ¿Qué provocó que las estatuas del museo cobraran vida?</h3>
+        <button class="option-btn" onclick="checkAnswer(this, false, 'Incorrecto. Laura prometió no tocar nada.')">A) Tocó una lanza del Hombre Primitivo</button>
+        <button class="option-btn" onclick="checkAnswer(this, true, '¡Correcto! Leyó en voz alta la inscripción maya del libro y sonó el reloj maya.')">B) Leyó en voz alta una inscripción de un libro maya</button>
+        <button class="option-btn" onclick="checkAnswer(this, false, 'Incorrecto. La presentadora salió a contestar una llamada.')">C) La presentadora encendió una máquina del tiempo</button>
+        <div class="feedback-msg"></div>
+      </div>
+
+      <div class="question-item">
+        <h3>2. En la Edad Antigua, ¿qué consejo dio Marco Fabio Quintiliano?</h3>
+        <button class="option-btn" onclick="checkAnswer(this, false, 'Incorrecto. Eso correspondía a la cultura maya.')">A) Que solo se enseñara astronomía</button>
+        <button class="option-btn" onclick="checkAnswer(this, false, 'Incorrecto. Quintiliano rechazaba los gritos y castigos.')">B) Que se enseñara con disciplina estricta</button>
+        <button class="option-btn" onclick="checkAnswer(this, true, '¡Exacto! El maestro debe ser paciente y enseñar con cariño, sin gritos.')">C) Que el maestro debe ser paciente y enseñar con cariño, sin gritos</button>
+        <div class="feedback-msg"></div>
+      </div>
+
+      <div class="question-item">
+        <h3>3. ¿Por qué Laura llamó a Juan Amós Comenio «¡Ese es mi gallo!»?</h3>
+<div class="question-item">
+        <h3>3. ¿Por qué Laura llamó a Juan Amós Comenio «¡Ese es mi gallo!»?</h3>
+        <button class="option-btn" onclick="checkAnswer(this, true, '¡Muy bien! Propuso educación para todos y libros con dibujos.')">A) Porque propuso educación para todos y libros con dibujos</button>
+        <button class="option-btn" onclick="checkAnswer(this, false, 'Incorrecto. Ese fue Leonardo da Vinci.')">B) Porque pintó la Mona Lisa</button>
+        <button class="option-btn" onclick="checkAnswer(this, false, 'Incorrecto. Las universidades surgieron en la Edad Media.')">C) Porque inventó las universidades</button>
+        <div class="feedback-msg"></div>
+      </div>
+
+      <div class="question-item">
+        <h3>4. ¿Qué confesó Álvaro Obregón sobre José Vasconcelos?</h3>
+        <button class="option-btn" onclick="checkAnswer(this, false, 'Incorrecto. Juntos crearon la SEP.')">A) Que nunca quiso crear la SEP</button>
+        <button class="option-btn" onclick="checkAnswer(this, true, '¡Correcto! Evitó que llegara a la presidencia para no perder el control del poder.')">B) Que evitó que llegara a la presidencia para no perder el control del poder</button>
+        <button class="option-btn" onclick="checkAnswer(this, false, 'Incorrecto. Ese lema era de Porfirio Díaz.')">C) Que inventó el lema «Orden y progreso»</button>
+        <div class="feedback-msg"></div>
+      </div>
+
+      <div class="question-item">
+        <h3>5. Según el mensaje final, ¿cuál es el objetivo que NUNCA cambia en la educación?</h3>
+        <button class="option-btn" onclick="checkAnswer(this, false, 'Incorrecto. Los métodos siempre cambian.')">A) Los salones de clases y exámenes</button>
+        <button class="option-btn" onclick="checkAnswer(this, false, 'Incorrecto. Hoy se busca que sea universal.')">B) Que solo unos pocos estudien</button>
+        <button class="option-btn" onclick="checkAnswer(this, true, '¡Excelente! «La educación siempre ha cambiado, pero su objetivo es el mismo: enseñarnos a ser humanos».')">C) Enseñarnos a ser humanos</button>
+        <div class="feedback-msg"></div>
+      </div>
+
+      <div id="score-banner" class="score-banner">
+        <h4 id="score-title"></h4>
+        <p id="score-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Creado por <strong>Emir Oliva</strong> • Red social: IG <a href="https://instagram.com" target="_blank">@blayzz_28</a></p>
+  </footer>
+
+  <script>
+    function toggleFact(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+    var answeredCount = 0, correctCount = 0, totalQuestions = 5;
+    function checkAnswer(btn, isCorrect, feedbackText) {
+      var parent = btn.parentElement;
+      var buttons = parent.querySelectorAll('.option-btn');
+      var feedback = parent.querySelector('.feedback-msg');
+      if (!parent.getAttribute('data-answered')) {
+        parent.setAttribute('data-answered', 'true');
+        answeredCount++;
+        if (isCorrect) correctCount++;
+      }
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('correct', 'wrong');
+      }
+      if (isCorrect) {
+        btn.classList.add('correct');
+        feedback.style.color = '#06d6a0';
+      } else {
+        btn.classList.add('wrong');
+        feedback.style.color = '#ff758f';
+      }
+      feedback.textContent = feedbackText;
+      feedback.style.display = 'block';
+      if (answeredCount === totalQuestions) {
+        var banner = document.getElementById('score-banner');
+        document.getElementById('score-title').textContent = '🎉 ¡Completaste el reto! Obtuviste ' + correctCount + ' de ' + totalQuestions;
+        document.getElementById('score-text').textContent = correctCount >= 4
+          ? '¡Excelente! Prestaste mucha atención al viaje de Laura.'
+          : '¡Buen intento! Repasa las etapas arriba.';
+        banner.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
